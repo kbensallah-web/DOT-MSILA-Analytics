@@ -96,7 +96,7 @@ def get_monthly_metrics(df):
         resolues = len(df_m[df_m['statut'] == 'Résolu'])
         
         # calculate delai
-        df_m_res = df_m.dropna(subset=['date_resolution']) if 'date_resolution' in df_m.columns else pd.DataFrame()
+        df_m_res = df_m.dropna(subset=['date_resolution']).copy() if 'date_resolution' in df_m.columns else pd.DataFrame()
         if not df_m_res.empty:
             df_m_res['date_resolution'] = pd.to_datetime(df_m_res['date_resolution'], errors='coerce')
             delai = (df_m_res['date_resolution'] - df_m_res['date_plainte']).dt.days.mean()

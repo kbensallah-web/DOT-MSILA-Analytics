@@ -6,7 +6,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { CLIENT_TYPES, COMMUNES, TYPES } from "@/lib/dot-data";
 
 type Prediction = {
@@ -43,18 +49,23 @@ const COMMUNE_WEIGHT: Record<string, number> = {
 
 import { API_BASE } from "@/lib/api";
 
-async function fetchPrediction(clientType: string, type: string, commune: string, date: string): Promise<Prediction> {
+async function fetchPrediction(
+  clientType: string,
+  type: string,
+  commune: string,
+  date: string,
+): Promise<Prediction> {
   const response = await fetch(`${API_BASE}/api/predict`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Bypass-Tunnel-Reminder": "true"
+      "Bypass-Tunnel-Reminder": "true",
     },
     body: JSON.stringify({
       commune: commune,
       canal: "Call Center", // Default for now
       type_plainte: type,
-      date_plainte: date
+      date_plainte: date,
     }),
   });
 
@@ -68,7 +79,8 @@ async function fetchPrediction(clientType: string, type: string, commune: string
   return {
     status: data.prediction,
     probability,
-    eta: probability >= 80 ? "sous 48 h" : probability >= 60 ? "sous 4 jours" : "au-delà de 7 jours",
+    eta:
+      probability >= 80 ? "sous 48 h" : probability >= 60 ? "sous 4 jours" : "au-delà de 7 jours",
     risk: probability >= 75 ? "Faible" : probability >= 55 ? "Modéré" : "Élevé",
     drivers: [
       { label: `Catégorie : ${type}`, weight: 0.1 },
@@ -130,7 +142,8 @@ export function PredictiveTab() {
             {mutation.isPending ? "Calcul..." : "Lancer la prédiction"}
           </Button>
           <p className="text-[11px] leading-relaxed text-muted-foreground">
-            Modèles : Random Forest (400 arbres) et régression logistique, entraînés sur 18 mois d'historique DOT M'Sila.
+            Modèles : Random Forest (400 arbres) et régression logistique, entraînés sur 18 mois
+            d'historique DOT M'Sila.
           </p>
         </CardContent>
       </Card>
@@ -153,7 +166,9 @@ export function PredictiveTab() {
             </div>
             <CardContent className="space-y-4 pt-5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${riskTint}`}>
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${riskTint}`}
+                >
                   <TriangleAlert className="h-3.5 w-3.5" />
                   Risque SLA : {result.risk}
                 </span>
@@ -168,7 +183,9 @@ export function PredictiveTab() {
                   <div key={d.label} className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="min-w-0 truncate text-muted-foreground">{d.label}</span>
-                      <span className={`shrink-0 font-semibold tabular-nums ${d.weight >= 0 ? "text-success" : "text-danger"}`}>
+                      <span
+                        className={`shrink-0 font-semibold tabular-nums ${d.weight >= 0 ? "text-success" : "text-danger"}`}
+                      >
                         {d.weight >= 0 ? "+" : ""}
                         {(d.weight * 100).toFixed(0)} pts
                       </span>

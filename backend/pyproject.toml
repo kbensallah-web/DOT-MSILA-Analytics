@@ -1,0 +1,18 @@
+[project]
+name = "dot-msila-analytics-api"
+version = "1.0.0"
+description = "FastAPI backend for the DOT M'Sila complaint analytics dashboard"
+requires-python = ">=3.12"
+# API-only dependencies used by the Vercel deployment.
+# scikit-learn is pinned to the version model.joblib was trained with.
+# The Streamlit dashboard (app.py) needs requirements.txt instead.
+dependencies = [
+    "fastapi>=0.115",
+    "pandas>=2.2,<3",
+    "numpy>=2,<3",
+    "scikit-learn==1.7.2",
+    "joblib>=1.4",
+]
+
+[tool.vercel]
+entrypoint = "server:app"

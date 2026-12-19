@@ -58,7 +58,7 @@ The **M'Sila Insights Hub** is an AI-enhanced customer complaint analytics platf
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/khadidjabensallah/DOT-MSILA-Analytics.git
+   git clone https://github.com/kbensallah-web/DOT-MSILA-Analytics.git
    cd DOT-MSILA-Analytics
    ```
 

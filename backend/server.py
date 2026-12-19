@@ -44,6 +44,11 @@ class ComplaintInput(BaseModel):
     type_plainte: str
     date_plainte: str
 
+@app.get("/")
+async def root():
+    """Health check."""
+    return {"status": "ok", "model_loaded": model is not None, "docs": "/docs"}
+
 @app.get("/api/stats")
 async def get_stats():
     """

@@ -1,5 +1,11 @@
 import { Activity, CalendarDays, Filter, MapPin, Signal } from "lucide-react";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { CHANNELS, COMMUNES } from "@/lib/dot-data";
 
 const RANGES = ["30 derniers jours", "Trimestre en cours", "6 derniers mois", "Année 2025"];
@@ -14,7 +20,9 @@ export function DashboardHeader() {
               <Signal className="h-6 w-6" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-lg font-semibold tracking-tight sm:text-xl">Algérie Télécom</p>
+              <p className="truncate text-lg font-semibold tracking-tight sm:text-xl">
+                Algérie Télécom
+              </p>
               <p className="truncate text-xs text-white/70 sm:text-sm">
                 DOT M'SILA — Direction Opérationnelle
               </p>
@@ -27,9 +35,24 @@ export function DashboardHeader() {
         </div>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <HeaderFilter icon={<CalendarDays className="h-4 w-4" />} label="Période" items={RANGES} defaultValue={RANGES[2]} />
-          <HeaderFilter icon={<Filter className="h-4 w-4" />} label="Canal" items={["Tous les canaux", ...CHANNELS]} defaultValue="Tous les canaux" />
-          <HeaderFilter icon={<MapPin className="h-4 w-4" />} label="Commune" items={["Toutes les communes", ...COMMUNES]} defaultValue="Toutes les communes" />
+          <HeaderFilter
+            icon={<CalendarDays className="h-4 w-4" />}
+            label="Période"
+            items={RANGES}
+            defaultValue={RANGES[2]}
+          />
+          <HeaderFilter
+            icon={<Filter className="h-4 w-4" />}
+            label="Canal"
+            items={["Tous les canaux", ...CHANNELS]}
+            defaultValue="Tous les canaux"
+          />
+          <HeaderFilter
+            icon={<MapPin className="h-4 w-4" />}
+            label="Commune"
+            items={["Toutes les communes", ...COMMUNES]}
+            defaultValue="Toutes les communes"
+          />
         </div>
       </div>
     </header>

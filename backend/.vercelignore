@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+app.py
+plaintes_nouvelles_a_predire.csv
+src/model.py

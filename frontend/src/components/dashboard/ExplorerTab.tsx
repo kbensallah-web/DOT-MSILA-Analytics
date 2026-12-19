@@ -4,7 +4,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   Table,
   TableBody,
@@ -69,25 +75,28 @@ export function ExplorerTab() {
   const rawTickets = data?.data || [];
 
   const rows = useMemo(() => {
-    return rawTickets.map((row: any, i: number) => ({
-      id: `DOT-${(28450 + i).toString()}`,
-      client: row.client_id,
-      channel: row.canal,
-      date: row.date_plainte,
-      type: row.type_plainte,
-      commune: row.commune,
-      status: row.statut,
-      priority: row.statut === "Non Traité" ? "Haute" : row.statut === "En Cours" ? "Moyenne" : "Basse",
-    })).filter(
-      (t: any) =>
-        (status === ALL || t.status === status) &&
-        (channel === ALL || t.channel === channel) &&
-        (type === ALL || t.type === type) &&
-        (commune === ALL || t.commune === commune) &&
-        (q.trim() === "" ||
-          t.client?.toLowerCase().includes(q.toLowerCase()) ||
-          t.id.toLowerCase().includes(q.toLowerCase())),
-    );
+    return rawTickets
+      .map((row: any, i: number) => ({
+        id: `DOT-${(28450 + i).toString()}`,
+        client: row.client_id,
+        channel: row.canal,
+        date: row.date_plainte,
+        type: row.type_plainte,
+        commune: row.commune,
+        status: row.statut,
+        priority:
+          row.statut === "Non Traité" ? "Haute" : row.statut === "En Cours" ? "Moyenne" : "Basse",
+      }))
+      .filter(
+        (t: any) =>
+          (status === ALL || t.status === status) &&
+          (channel === ALL || t.channel === channel) &&
+          (type === ALL || t.type === type) &&
+          (commune === ALL || t.commune === commune) &&
+          (q.trim() === "" ||
+            t.client?.toLowerCase().includes(q.toLowerCase()) ||
+            t.id.toLowerCase().includes(q.toLowerCase())),
+      );
   }, [rawTickets, q, status, channel, type, commune]);
 
   if (isLoading) {
@@ -103,7 +112,9 @@ export function ExplorerTab() {
       <CardHeader className="gap-1">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
           <div className="min-w-0">
-            <CardTitle className="text-base font-semibold tracking-tight">Explorateur des réclamations</CardTitle>
+            <CardTitle className="text-base font-semibold tracking-tight">
+              Explorateur des réclamations
+            </CardTitle>
             <CardDescription className="text-xs">
               {rows.length} dossier(s) affiché(s) sur {data?.total ?? rawTickets.length}
             </CardDescription>
@@ -127,9 +138,19 @@ export function ExplorerTab() {
             />
           </div>
           <FilterSelect value={status} onChange={setStatus} items={STATUSES} placeholder="Statut" />
-          <FilterSelect value={channel} onChange={setChannel} items={CHANNELS} placeholder="Canal" />
+          <FilterSelect
+            value={channel}
+            onChange={setChannel}
+            items={CHANNELS}
+            placeholder="Canal"
+          />
           <FilterSelect value={type} onChange={setType} items={TYPES} placeholder="Type" />
-          <FilterSelect value={commune} onChange={setCommune} items={COMMUNES} placeholder="Commune" />
+          <FilterSelect
+            value={commune}
+            onChange={setCommune}
+            items={COMMUNES}
+            placeholder="Commune"
+          />
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-border">
@@ -150,19 +171,30 @@ export function ExplorerTab() {
             <TableBody>
               {rows.slice(0, 40).map((t: any) => (
                 <TableRow key={t.id} className="text-sm">
-                  <TableCell className="font-medium whitespace-nowrap text-telecom">{t.id}</TableCell>
+                  <TableCell className="font-medium whitespace-nowrap text-telecom">
+                    {t.id}
+                  </TableCell>
                   <TableCell className="whitespace-nowrap">{t.client}</TableCell>
-                  <TableCell className="whitespace-nowrap text-muted-foreground">{t.channel}</TableCell>
-                  <TableCell className="whitespace-nowrap tabular-nums text-muted-foreground">{t.date}</TableCell>
+                  <TableCell className="whitespace-nowrap text-muted-foreground">
+                    {t.channel}
+                  </TableCell>
+                  <TableCell className="whitespace-nowrap tabular-nums text-muted-foreground">
+                    {t.date}
+                  </TableCell>
                   <TableCell className="whitespace-nowrap">{t.type}</TableCell>
-                  <TableCell className="whitespace-nowrap text-muted-foreground">{t.commune}</TableCell>
+                  <TableCell className="whitespace-nowrap text-muted-foreground">
+                    {t.commune}
+                  </TableCell>
                   <TableCell>
                     <Badge variant="secondary" className={`${priorityTint[t.priority]} border-0`}>
                       {t.priority}
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    <Badge variant="secondary" className={`${statusTint[t.status]} border-0 whitespace-nowrap`}>
+                    <Badge
+                      variant="secondary"
+                      className={`${statusTint[t.status]} border-0 whitespace-nowrap`}
+                    >
                       {t.status}
                     </Badge>
                   </TableCell>
@@ -178,7 +210,10 @@ export function ExplorerTab() {
               ))}
               {rows.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={9} className="py-10 text-center text-sm text-muted-foreground">
+                  <TableCell
+                    colSpan={9}
+                    className="py-10 text-center text-sm text-muted-foreground"
+                  >
                     Aucune réclamation ne correspond aux filtres sélectionnés.
                   </TableCell>
                 </TableRow>

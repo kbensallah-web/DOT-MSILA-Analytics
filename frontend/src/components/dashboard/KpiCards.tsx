@@ -1,4 +1,12 @@
-import { ArrowDownRight, ArrowUpRight, Clock, FileStack, ShieldAlert, TrendingUp, Loader2 } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Clock,
+  FileStack,
+  ShieldAlert,
+  TrendingUp,
+  Loader2,
+} from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { useQuery } from "@tanstack/react-query";
 import { API_BASE } from "@/lib/api";
@@ -18,7 +26,7 @@ export function KpiCards() {
     queryKey: ["stats"],
     queryFn: async () => {
       const res = await fetch(`${API_BASE}/api/stats`, {
-        headers: { "Bypass-Tunnel-Reminder": "true" }
+        headers: { "Bypass-Tunnel-Reminder": "true" },
       });
       if (!res.ok) throw new Error("Failed to fetch");
       return res.json();
@@ -90,15 +98,22 @@ export function KpiCards() {
           >
             <div className="flex items-start justify-between gap-3">
               <p className="min-w-0 text-sm font-medium text-muted-foreground">{k.label}</p>
-              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${k.tint}`}>{k.icon}</span>
+              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${k.tint}`}>
+                {k.icon}
+              </span>
             </div>
             <p className="mt-3 text-3xl font-semibold tracking-tight text-foreground">{k.value}</p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span
-                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${good ? "bg-success/10 text-success" : "bg-danger/10 text-danger"
-                  }`}
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${
+                  good ? "bg-success/10 text-success" : "bg-danger/10 text-danger"
+                }`}
               >
-                {up ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowDownRight className="h-3.5 w-3.5" />}
+                {up ? (
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                ) : (
+                  <ArrowDownRight className="h-3.5 w-3.5" />
+                )}
                 {Math.abs(k.trend).toFixed(1)} %
               </span>
               <span className="text-xs text-muted-foreground">{k.sub}</span>

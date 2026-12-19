@@ -13,13 +13,24 @@ export const COMMUNES = [
 ] as const;
 export type Commune = (typeof COMMUNES)[number];
 
-export const TYPES = ["ADSL", "FTTH Fibre", "Facturation", "Coupure Réseau", "Qualité Call Center"] as const;
+export const TYPES = [
+  "ADSL",
+  "FTTH Fibre",
+  "Facturation",
+  "Coupure Réseau",
+  "Qualité Call Center",
+] as const;
 export type ComplaintType = (typeof TYPES)[number];
 
 export const STATUSES = ["Résolu", "En Cours", "Non Traité"] as const;
 export type Status = (typeof STATUSES)[number];
 
-export const CLIENT_TYPES = ["Résidentiel", "Professionnel", "Entreprise", "Administration"] as const;
+export const CLIENT_TYPES = [
+  "Résidentiel",
+  "Professionnel",
+  "Entreprise",
+  "Administration",
+] as const;
 
 export const MONTHLY_TRENDS = [
   { month: "Jan", recues: 412, resolues: 366, delai: 3.9 },
@@ -37,12 +48,54 @@ export const MONTHLY_TRENDS = [
 ];
 
 export const VOLUME_BY_TYPE = [
-  { month: "Juil", ADSL: 168, "FTTH Fibre": 142, Facturation: 121, "Coupure Réseau": 96, "Qualité Call Center": 77 },
-  { month: "Août", ADSL: 152, "FTTH Fibre": 149, Facturation: 118, "Coupure Réseau": 89, "Qualité Call Center": 70 },
-  { month: "Sep", ADSL: 131, "FTTH Fibre": 138, Facturation: 102, "Coupure Réseau": 71, "Qualité Call Center": 53 },
-  { month: "Oct", ADSL: 139, "FTTH Fibre": 151, Facturation: 108, "Coupure Réseau": 66, "Qualité Call Center": 59 },
-  { month: "Nov", ADSL: 143, "FTTH Fibre": 162, Facturation: 111, "Coupure Réseau": 74, "Qualité Call Center": 58 },
-  { month: "Déc", ADSL: 147, "FTTH Fibre": 178, Facturation: 114, "Coupure Réseau": 69, "Qualité Call Center": 63 },
+  {
+    month: "Juil",
+    ADSL: 168,
+    "FTTH Fibre": 142,
+    Facturation: 121,
+    "Coupure Réseau": 96,
+    "Qualité Call Center": 77,
+  },
+  {
+    month: "Août",
+    ADSL: 152,
+    "FTTH Fibre": 149,
+    Facturation: 118,
+    "Coupure Réseau": 89,
+    "Qualité Call Center": 70,
+  },
+  {
+    month: "Sep",
+    ADSL: 131,
+    "FTTH Fibre": 138,
+    Facturation: 102,
+    "Coupure Réseau": 71,
+    "Qualité Call Center": 53,
+  },
+  {
+    month: "Oct",
+    ADSL: 139,
+    "FTTH Fibre": 151,
+    Facturation: 108,
+    "Coupure Réseau": 66,
+    "Qualité Call Center": 59,
+  },
+  {
+    month: "Nov",
+    ADSL: 143,
+    "FTTH Fibre": 162,
+    Facturation: 111,
+    "Coupure Réseau": 74,
+    "Qualité Call Center": 58,
+  },
+  {
+    month: "Déc",
+    ADSL: 147,
+    "FTTH Fibre": 178,
+    Facturation: 114,
+    "Coupure Réseau": 69,
+    "Qualité Call Center": 63,
+  },
 ];
 
 export const STATUS_DISTRIBUTION = [
@@ -74,10 +127,26 @@ export type Ticket = {
 };
 
 const NAMES = [
-  "Amine Belkacem", "Nadia Cherif", "Yacine Bouzid", "Samira Hadj Ali", "Karim Mezhoud",
-  "Fatiha Benali", "Riad Zerrouki", "Lamia Boudiaf", "Sofiane Merabet", "Hakim Ouali",
-  "Djamila Saïdi", "Toufik Rahmani", "Meriem Guerfi", "Bilal Hamdani", "Salima Kaci",
-  "Rachid Lounis", "Imane Ferhat", "Nabil Bensalem", "Wassila Chaïb", "Omar Tibaoui",
+  "Amine Belkacem",
+  "Nadia Cherif",
+  "Yacine Bouzid",
+  "Samira Hadj Ali",
+  "Karim Mezhoud",
+  "Fatiha Benali",
+  "Riad Zerrouki",
+  "Lamia Boudiaf",
+  "Sofiane Merabet",
+  "Hakim Ouali",
+  "Djamila Saïdi",
+  "Toufik Rahmani",
+  "Meriem Guerfi",
+  "Bilal Hamdani",
+  "Salima Kaci",
+  "Rachid Lounis",
+  "Imane Ferhat",
+  "Nabil Bensalem",
+  "Wassila Chaïb",
+  "Omar Tibaoui",
 ];
 
 function mulberry(seed: number) {
@@ -92,7 +161,7 @@ function mulberry(seed: number) {
 
 export const TICKETS: Ticket[] = (() => {
   const rnd = mulberry(2026);
-  const pick = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)];
+  const pick = <T>(a: readonly T[]) => a[Math.floor(rnd() * a.length)];
   return Array.from({ length: 96 }, (_, i) => {
     const day = 1 + Math.floor(rnd() * 28);
     const month = 10 + Math.floor(rnd() * 3);

@@ -37,7 +37,13 @@ const tooltipStyle = {
   },
 };
 
-const TYPE_COLORS = ["var(--navy)", "var(--telecom)", "var(--cyan)", "var(--warning)", "var(--success)"];
+const TYPE_COLORS = [
+  "var(--navy)",
+  "var(--telecom)",
+  "var(--cyan)",
+  "var(--warning)",
+  "var(--success)",
+];
 
 function Panel({
   title,
@@ -66,7 +72,7 @@ export function ExecutiveTab() {
     queryKey: ["stats"],
     queryFn: async () => {
       const res = await fetch(`${API_BASE}/api/stats`, {
-        headers: { "Bypass-Tunnel-Reminder": "true" }
+        headers: { "Bypass-Tunnel-Reminder": "true" },
       });
       if (!res.ok) throw new Error("Failed to fetch");
       return res.json();
@@ -89,12 +95,15 @@ export function ExecutiveTab() {
   const VOLUME_BY_TYPE = data.volume_by_type || [];
 
   // Calculate status counts
-  const statusCounts = Object.values(data.breakdown.status_by_type).reduce((acc: Record<string, number>, curr: any) => {
-    for (const [k, v] of Object.entries(curr)) {
-      acc[k] = (acc[k] || 0) + (v as number);
-    }
-    return acc;
-  }, {} as Record<string, number>);
+  const statusCounts = Object.values(data.breakdown.status_by_type).reduce(
+    (acc: Record<string, number>, curr: any) => {
+      for (const [k, v] of Object.entries(curr)) {
+        acc[k] = (acc[k] || 0) + (v as number);
+      }
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
 
   const STATUS_DISTRIBUTION = [
     { name: "Résolu", value: statusCounts["Résolu"] || 0, color: "var(--success)" },
@@ -149,7 +158,10 @@ export function ExecutiveTab() {
         </ResponsiveContainer>
       </Panel>
 
-      <Panel title="Volume par type de réclamation" description="Répartition empilée sur les 6 derniers mois">
+      <Panel
+        title="Volume par type de réclamation"
+        description="Répartition empilée sur les 6 derniers mois"
+      >
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={VOLUME_BY_TYPE} margin={{ top: 8, right: 16, bottom: 0, left: 8 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
@@ -170,7 +182,10 @@ export function ExecutiveTab() {
         </ResponsiveContainer>
       </Panel>
 
-      <Panel title="Distribution des statuts" description={`${totalStatus.toLocaleString("fr-FR")} réclamations traitées`}>
+      <Panel
+        title="Distribution des statuts"
+        description={`${totalStatus.toLocaleString("fr-FR")} réclamations traitées`}
+      >
         <div className="flex h-full flex-col items-center gap-4 sm:flex-row">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
@@ -195,7 +210,10 @@ export function ExecutiveTab() {
             {STATUS_DISTRIBUTION.map((d) => (
               <li key={d.name} className="flex items-center justify-between gap-2 text-sm">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: d.color }} />
+                  <span
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ background: d.color }}
+                  />
                   <span className="truncate text-muted-foreground">{d.name}</span>
                 </span>
                 <span className="shrink-0 font-semibold tabular-nums">
@@ -213,14 +231,30 @@ export function ExecutiveTab() {
         description="Volume total et réclamations hors délai par commune"
       >
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={BY_COMMUNE} layout="vertical" margin={{ top: 8, right: 24, bottom: 0, left: 8 }}>
+          <BarChart
+            data={BY_COMMUNE}
+            layout="vertical"
+            margin={{ top: 8, right: 24, bottom: 0, left: 8 }}
+          >
             <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" horizontal={false} />
             <XAxis type="number" {...axis} />
             <YAxis type="category" dataKey="commune" {...axis} width={110} />
             <Tooltip {...tooltipStyle} cursor={{ fill: "var(--muted)" }} />
             <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
-            <Bar dataKey="total" name="Total réclamations" fill="var(--telecom)" radius={[0, 6, 6, 0]} barSize={14} />
-            <Bar dataKey="enRetard" name="Hors délai" fill="var(--danger)" radius={[0, 6, 6, 0]} barSize={14} />
+            <Bar
+              dataKey="total"
+              name="Total réclamations"
+              fill="var(--telecom)"
+              radius={[0, 6, 6, 0]}
+              barSize={14}
+            />
+            <Bar
+              dataKey="enRetard"
+              name="Hors délai"
+              fill="var(--danger)"
+              radius={[0, 6, 6, 0]}
+              barSize={14}
+            />
           </BarChart>
         </ResponsiveContainer>
       </Panel>
